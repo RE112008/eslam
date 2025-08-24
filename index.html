@@ -1,0 +1,815 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Personal Profile - Eslam Batal</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #000000 0%, #1a1a1a 50%, #000000 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* Animated background particles */
+        .particles {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            overflow: hidden;
+        }
+
+        .particle {
+            position: absolute;
+            background: transparent;
+            width: 2px;
+            height: 2px;
+            animation: float 12s ease-in-out infinite;
+        }
+
+        .particle::before {
+            content: '';
+            position: absolute;
+            top: -2px;
+            left: -2px;
+            width: 6px;
+            height: 6px;
+            background: radial-gradient(circle, #ffffff 0%, rgba(255,255,255,0.9) 30%, rgba(200,230,255,0.6) 60%, transparent 90%);
+            border-radius: 50%;
+            box-shadow: 
+                0 0 6px rgba(255,255,255,0.8),
+                0 0 10px rgba(200,230,255,0.5);
+            animation: elegantTwinkle 4s ease-in-out infinite alternate;
+        }
+
+        .particle::after {
+            content: '';
+            position: absolute;
+            top: -4px;
+            left: -4px;
+            width: 10px;
+            height: 10px;
+            background: radial-gradient(circle, transparent 40%, rgba(255,255,255,0.1) 50%, transparent 70%);
+            border-radius: 50%;
+            animation: softGlow 6s ease-in-out infinite alternate;
+        }
+
+        @keyframes elegantTwinkle {
+            0% {
+                opacity: 0.5;
+                transform: scale(0.8) rotate(0deg);
+                filter: brightness(0.9);
+            }
+            50% {
+                opacity: 0.9;
+                transform: scale(1.1) rotate(180deg);
+                filter: brightness(1.2);
+            }
+            100% {
+                opacity: 0.6;
+                transform: scale(0.9) rotate(360deg);
+                filter: brightness(1);
+            }
+        }
+
+        @keyframes softGlow {
+            0% {
+                opacity: 0.1;
+                transform: scale(0.7);
+            }
+            50% {
+                opacity: 0.3;
+                transform: scale(1.1);
+            }
+            100% {
+                opacity: 0.15;
+                transform: scale(0.9);
+            }
+        }
+
+        .particle:nth-child(1) {
+            left: 15%;
+            animation-delay: -0.2s;
+        }
+
+        .particle:nth-child(2) {
+            left: 25%;
+            animation-delay: -0.8s;
+            width: 3px;
+            height: 3px;
+        }
+
+        .particle:nth-child(3) {
+            left: 60%;
+            animation-delay: -1.5s;
+        }
+
+        .particle:nth-child(4) {
+            left: 75%;
+            animation-delay: -2.2s;
+            width: 1px;
+            height: 1px;
+        }
+
+        .particle:nth-child(5) {
+            left: 40%;
+            animation-delay: -3s;
+            width: 4px;
+            height: 4px;
+        }
+
+        .particle:nth-child(6) {
+            left: 85%;
+            animation-delay: -0.5s;
+        }
+
+        .particle:nth-child(7) {
+            left: 30%;
+            animation-delay: -1.8s;
+            width: 2px;
+            height: 2px;
+        }
+
+        .particle:nth-child(8) {
+            left: 90%;
+            animation-delay: -2.5s;
+            width: 3px;
+            height: 3px;
+        }
+
+        .particle:nth-child(9) {
+            left: 70%;
+            animation-delay: -4s;
+            width: 1px;
+            height: 1px;
+        }
+
+        .particle:nth-child(10) {
+            left: 20%;
+            animation-delay: -3.5s;
+        }
+
+        .particle:nth-child(11) {
+            left: 95%;
+            animation-delay: -1.2s;
+        }
+
+        .particle:nth-child(12) {
+            left: 5%;
+            animation-delay: -2.8s;
+            width: 2px;
+            height: 2px;
+        }
+
+        .particle:nth-child(13) {
+            left: 35%;
+            animation-delay: -1.5s;
+            width: 3px;
+            height: 3px;
+        }
+
+        .particle:nth-child(14) {
+            left: 65%;
+            animation-delay: -4.2s;
+            width: 1px;
+            height: 1px;
+        }
+
+        .particle:nth-child(15) {
+            left: 80%;
+            animation-delay: -0.8s;
+            width: 2px;
+            height: 2px;
+        }
+
+        .particle:nth-child(16) {
+            left: 10%;
+            animation-delay: -3.2s;
+            width: 4px;
+            height: 4px;
+        }
+
+        .particle:nth-child(17) {
+            left: 45%;
+            animation-delay: -1.8s;
+            width: 2px;
+            height: 2px;
+        }
+
+        .particle:nth-child(18) {
+            left: 55%;
+            animation-delay: -2.5s;
+            width: 3px;
+            height: 3px;
+        }
+
+        .particle:nth-child(19) {
+            left: 78%;
+            animation-delay: -4.5s;
+            width: 1px;
+            height: 1px;
+        }
+
+        .particle:nth-child(20) {
+            left: 12%;
+            animation-delay: -0.3s;
+            width: 2px;
+            height: 2px;
+        }
+
+        .particle:nth-child(21) {
+            left: 88%;
+            animation-delay: -3.8s;
+            width: 3px;
+            height: 3px;
+        }
+
+        .particle:nth-child(22) {
+            left: 38%;
+            animation-delay: -1.2s;
+            width: 2px;
+            height: 2px;
+        }
+
+        .particle:nth-child(23) {
+            left: 72%;
+            animation-delay: -2.9s;
+            width: 4px;
+            height: 4px;
+        }
+
+        .particle:nth-child(24) {
+            left: 92%;
+            animation-delay: -4.8s;
+            width: 1px;
+            height: 1px;
+        }
+
+        /* نجوم شهب رقيقة */
+        .shooting-star {
+            position: absolute;
+            width: 3px;
+            height: 3px;
+            background: linear-gradient(45deg, transparent, rgba(255,255,255,1), rgba(200,230,255,0.8), transparent);
+            box-shadow: 
+                0 0 8px rgba(255,255,255,1),
+                0 0 16px rgba(200,230,255,0.8),
+                -10px -10px 0 rgba(255,255,255,0.6),
+                -20px -20px 0 rgba(200,230,255,0.4);
+            animation: shootingStar 6s linear infinite;
+            opacity: 0;
+        }
+
+        @keyframes shootingStar {
+            0% {
+                opacity: 0;
+                transform: translateX(-100px) translateY(-100px);
+            }
+            10% {
+                opacity: 1;
+            }
+            90% {
+                opacity: 1;
+            }
+            100% {
+                opacity: 0;
+                transform: translateX(100vw) translateY(100vh);
+            }
+        }
+
+        .shooting-star:nth-child(25) {
+            top: 20%;
+            left: -10%;
+            animation-delay: 2s;
+        }
+
+        .shooting-star:nth-child(26) {
+            top: 60%;
+            left: -10%;
+            animation-delay: 5s;
+        }
+
+        .shooting-star:nth-child(27) {
+            top: 80%;
+            left: -10%;
+            animation-delay: 8s;
+        }
+
+        .shooting-star:nth-child(28) {
+            top: 40%;
+            left: -10%;
+            animation-delay: 11s;
+        }
+
+        .shooting-star:nth-child(29) {
+            top: 10%;
+            left: -10%;
+            animation-delay: 14s;
+        }
+
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(100vh) rotate(0deg);
+                opacity: 0;
+            }
+            10% {
+                opacity: 1;
+            }
+            90% {
+                opacity: 1;
+            }
+        }
+
+        /* Main container with 3D effects */
+        .profile-container {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(20px);
+            border-radius: 30px;
+            padding: 50px;
+            text-align: center;
+            box-shadow: 
+                0 25px 50px rgba(0, 0, 0, 0.3),
+                inset 0 1px 0 rgba(255, 255, 255, 0.4);
+            transform: perspective(1000px) rotateX(5deg) rotateY(-5deg);
+            transform-style: preserve-3d;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            position: relative;
+            overflow: hidden;
+            max-width: 450px;
+            width: 90%;
+        }
+
+        .profile-container::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(45deg, transparent, rgba(255, 255, 255, 0.1), transparent);
+            transform: rotate(45deg);
+            transition: all 0.6s;
+            opacity: 0;
+        }
+
+        .profile-container:hover {
+            transform: perspective(1000px) rotateX(0deg) rotateY(0deg) translateY(-10px);
+            box-shadow: 
+                0 35px 70px rgba(0, 0, 0, 0.4),
+                inset 0 1px 0 rgba(255, 255, 255, 0.6);
+        }
+
+        .profile-container:hover::before {
+            opacity: 1;
+            animation: shine 0.8s ease-in-out;
+        }
+
+        @keyframes shine {
+            0% {
+                transform: translateX(-100%) translateY(-100%) rotate(45deg);
+            }
+            100% {
+                transform: translateX(100%) translateY(100%) rotate(45deg);
+            }
+        }
+
+        /* Profile image with 3D effects */
+        .profile-image-container {
+            position: relative;
+            display: inline-block;
+            margin-bottom: 30px;
+            transform-style: preserve-3d;
+        }
+
+        .profile-image {
+            width: 180px;
+            height: 180px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 6px solid #fff;
+            box-shadow: 
+                0 20px 40px rgba(0, 0, 0, 0.3),
+                inset 0 4px 8px rgba(255, 255, 255, 0.3);
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            transform: translateZ(50px);
+            position: relative;
+        }
+
+        .profile-image::before {
+            content: '';
+            position: absolute;
+            top: -6px;
+            left: -6px;
+            right: -6px;
+            bottom: -6px;
+            background: linear-gradient(45deg, #667eea, #764ba2, #667eea);
+            border-radius: 50%;
+            z-index: -1;
+            animation: rotate 3s linear infinite;
+        }
+
+        @keyframes rotate {
+            0% {
+                transform: rotate(0deg);
+            }
+            100% {
+                transform: rotate(360deg);
+            }
+        }
+
+        .profile-image-container:hover .profile-image {
+            transform: translateZ(70px) scale(1.05);
+            box-shadow: 
+                0 30px 60px rgba(0, 0, 0, 0.4),
+                inset 0 6px 12px rgba(255, 255, 255, 0.4);
+        }
+
+        /* Profile info */
+        .profile-name {
+            font-size: 2.2em;
+            font-weight: 700;
+            color: #333;
+            margin-bottom: 10px;
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+            transform: translateZ(30px);
+            transition: all 0.3s ease;
+        }
+
+        .profile-title {
+            font-size: 1.1em;
+            color: #666;
+            margin-bottom: 40px;
+            font-weight: 400;
+            transform: translateZ(20px);
+            opacity: 0.8;
+        }
+
+        /* Social media buttons */
+        .social-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 25px;
+            transform: translateZ(40px);
+        }
+
+        .social-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            text-decoration: none;
+            font-size: 1.5em;
+            color: white;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+            transform-style: preserve-3d;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .social-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+            transition: all 0.5s;
+        }
+
+        .social-btn:hover::before {
+            left: 100%;
+        }
+
+        .facebook-btn {
+            background: linear-gradient(135deg, #1877f2 0%, #42a5f5 100%);
+        }
+
+        .facebook-btn:hover {
+            transform: translateY(-8px) rotateX(-10deg) scale(1.1);
+            box-shadow: 0 15px 30px rgba(24, 119, 242, 0.4);
+        }
+
+        .whatsapp-btn {
+            background: linear-gradient(135deg, #25d366 0%, #128c7e 100%);
+        }
+
+        .whatsapp-btn:hover {
+            transform: translateY(-8px) rotateX(-10deg) scale(1.1);
+            box-shadow: 0 15px 30px rgba(37, 211, 102, 0.4);
+        }
+
+        /* Responsive design */
+        @media (max-width: 768px) {
+            .profile-container {
+                padding: 40px 30px;
+                margin: 20px;
+                border-radius: 25px;
+            }
+
+            .profile-image {
+                width: 150px;
+                height: 150px;
+            }
+
+            .profile-name {
+                font-size: 1.8em;
+            }
+
+            .profile-title {
+                font-size: 1em;
+            }
+
+            .social-btn {
+                width: 55px;
+                height: 55px;
+                font-size: 1.3em;
+            }
+
+            .social-buttons {
+                gap: 20px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .profile-container {
+                padding: 30px 20px;
+            }
+
+            .profile-image {
+                width: 120px;
+                height: 120px;
+            }
+
+            .profile-name {
+                font-size: 1.5em;
+            }
+
+            .social-btn {
+                width: 50px;
+                height: 50px;
+                font-size: 1.2em;
+            }
+        }
+
+        /* Loading animation */
+        .profile-container {
+            animation: slideIn 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        @keyframes slideIn {
+            0% {
+                opacity: 0;
+                transform: perspective(1000px) rotateX(45deg) rotateY(-45deg) translateY(100px);
+            }
+            100% {
+                opacity: 1;
+                transform: perspective(1000px) rotateX(5deg) rotateY(-5deg) translateY(0);
+            }
+        }
+
+        /* Smooth scroll and performance optimization */
+        * {
+            backface-visibility: hidden;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        /* Custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: rgba(255, 255, 255, 0.3);
+            border-radius: 4px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: rgba(255, 255, 255, 0.5);
+        }
+    </style>
+</head>
+<body>
+    <!-- Animated background particles -->
+    <div class="particles">
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="shooting-star"></div>
+        <div class="shooting-star"></div>
+        <div class="shooting-star"></div>
+        <div class="shooting-star"></div>
+        <div class="shooting-star"></div>
+    </div>
+
+    <!-- Main profile container -->
+    <div class="profile-container">
+        <div class="profile-image-container">
+            <img src="images/islam.jpg" alt="Eslam Batal" class="profile-image" id="profileImage" onerror="this.src='https://via.placeholder.com/180x180/667eea/ffffff?text=EB'">
+        </div>
+        
+        <h1 class="profile-name">Eslam Batal</h1>
+        <p class="profile-title">خريج كلية الحقوق ومسوق إلكتروني</p>
+        
+        <div class="social-buttons">
+            <a href="https://www.facebook.com/es.am.bata.2025?rdid=LFxdkauHu2eOOuTk&share_url=https%3A%2F%2Fwww.facebook.com%2Fshare%2F1GYsPzLviZ%2F" target="_blank" class="social-btn facebook-btn" title="Facebook Profile">
+                <i class="fab fa-facebook-f"></i>
+            </a>
+            <a href="https://wa.me/201122877573" target="_blank" class="social-btn whatsapp-btn" title="Chat on WhatsApp">
+                <i class="fab fa-whatsapp"></i>
+            </a>
+        </div>
+    </div>
+
+    <script>
+        // Enhanced 3D mouse tracking effect
+        document.addEventListener('DOMContentLoaded', function() {
+            const container = document.querySelector('.profile-container');
+            const profileImage = document.querySelector('.profile-image');
+            
+            // Mouse movement effect for container
+            container.addEventListener('mousemove', function(e) {
+                const rect = container.getBoundingClientRect();
+                const centerX = rect.left + rect.width / 2;
+                const centerY = rect.top + rect.height / 2;
+                
+                const mouseX = e.clientX - centerX;
+                const mouseY = e.clientY - centerY;
+                
+                const rotateX = -(mouseY / rect.height) * 30;
+                const rotateY = (mouseX / rect.width) * 30;
+                
+                container.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) translateY(-10px)`;
+            });
+            
+            // Reset on mouse leave
+            container.addEventListener('mouseleave', function() {
+                container.style.transform = 'perspective(1000px) rotateX(5deg) rotateY(-5deg) translateY(0)';
+            });
+
+            // Add click effect to social buttons
+            const socialButtons = document.querySelectorAll('.social-btn');
+            socialButtons.forEach(btn => {
+                btn.addEventListener('click', function(e) {
+                    // Create ripple effect
+                    const ripple = document.createElement('span');
+                    const rect = btn.getBoundingClientRect();
+                    const size = Math.max(rect.width, rect.height);
+                    const x = e.clientX - rect.left - size / 2;
+                    const y = e.clientY - rect.top - size / 2;
+                    
+                    ripple.style.cssText = `
+                        position: absolute;
+                        width: ${size}px;
+                        height: ${size}px;
+                        background: rgba(255, 255, 255, 0.3);
+                        border-radius: 50%;
+                        transform: translate(${x}px, ${y}px) scale(0);
+                        animation: ripple 0.6s ease-out;
+                        pointer-events: none;
+                    `;
+                    
+                    btn.appendChild(ripple);
+                    
+                    setTimeout(() => {
+                        ripple.remove();
+                    }, 600);
+                });
+            });
+
+            // Add scroll-based animations
+            window.addEventListener('scroll', function() {
+                const scrolled = window.pageYOffset;
+                const parallax = scrolled * 0.5;
+                
+                document.querySelector('.particles').style.transform = `translateY(${parallax}px)`;
+            });
+
+            // Optimize performance
+            let ticking = false;
+            
+            function updateAnimations() {
+                // Update particle positions
+                const particles = document.querySelectorAll('.particle');
+                particles.forEach((particle, index) => {
+                    const speed = 0.5 + (index * 0.1);
+                    const currentTransform = particle.style.transform;
+                    const translateY = parseFloat(currentTransform.match(/translateY\(([^)]+)\)/)?.[1] || 0);
+                    
+                    if (translateY > window.innerHeight + 100) {
+                        particle.style.transform = `translateY(-100px) rotate(0deg)`;
+                    }
+                });
+                
+                ticking = false;
+            }
+            
+            function requestTick() {
+                if (!ticking) {
+                    requestAnimationFrame(updateAnimations);
+                    ticking = true;
+                }
+            }
+            
+            // Smooth performance optimization
+            window.addEventListener('resize', requestTick);
+            
+            // Add keyboard navigation support
+            document.addEventListener('keydown', function(e) {
+                if (e.key === 'Tab') {
+                    document.body.classList.add('keyboard-navigation');
+                }
+            });
+            
+            document.addEventListener('mousedown', function() {
+                document.body.classList.remove('keyboard-navigation');
+            });
+
+            // Preload images for better performance
+            const imageUrls = [
+                'images/islam.jpg'
+            ];
+            
+            imageUrls.forEach(url => {
+                const img = new Image();
+                img.src = url;
+            });
+
+            // Add loading state
+            container.style.opacity = '0';
+            container.style.transform = 'perspective(1000px) rotateX(45deg) rotateY(-45deg) translateY(100px)';
+            
+            setTimeout(() => {
+                container.style.transition = 'all 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275)';
+                container.style.opacity = '1';
+                container.style.transform = 'perspective(1000px) rotateX(5deg) rotateY(-5deg) translateY(0)';
+            }, 100);
+        });
+
+        // CSS Ripple animation for social buttons
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes ripple {
+                to {
+                    transform: translate(var(--x), var(--y)) scale(2);
+                    opacity: 0;
+                }
+            }
+            
+            .keyboard-navigation .social-btn:focus {
+                outline: 2px solid #667eea;
+                outline-offset: 3px;
+            }
+        `;
+        document.head.appendChild(style);
+    </script>
+</body>
+</html>
